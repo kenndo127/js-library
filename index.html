@@ -28,7 +28,7 @@
             </tr>
         </tbody>
     </table>
-    <button id="openDialogBox">Add new book</button>
+    <button id="openDialogBox" class="add-book"> <span>Add new book</span></button>
 
     <dialog id="dialogBox" class="dialog-box">
         <button id="closeDialogBox" class="close-dialog-box" aria-label="close modal">Close</button>
@@ -45,23 +45,23 @@
 
             <div>
                 <label for="pages">Pages</label>
-                <input type="text" id="pages" required> 
+                <input type="number" id="pages" required> 
             </div>
 
             <div>
                 <label for="status">Status</label>
                 <div>
                     Read
-                    <input type="radio" id="statusRead" value="read" required> 
+                    <input type="radio" id="statusRead" name="status" value="read" required> 
                 </div>
 
                 <div>
                     Unread
-                    <input type="radio" id="statusUnread" value="unread" required checked>
+                    <input type="radio" id="statusUnread" name="status" value="unread" required checked>
                 </div>
             </div>
             
-            <button type="submit">Save</button>
+            <button type="submit" id="save">Save</button>
         </form>
     </dialog>
     

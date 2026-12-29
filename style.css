@@ -26,6 +26,19 @@ th, td {
     padding: 5px;
 }
 
+.add-book{
+    margin: 10px 0;
+    padding: 10px;
+    background-color: white;
+    border: 1px solid black;
+    color: black;
+}
+
+.add-book:hover{
+    background-color: black;
+    color: white;
+}
+
 .dialog-box{
     margin: auto;
     padding: 10px;

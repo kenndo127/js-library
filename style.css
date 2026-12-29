@@ -25,3 +25,23 @@ th, td {
     border: 1px solid black;
     padding: 5px;
 }
+
+.dialog-box{
+    margin: auto;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+.dialog-box .close-dialog-box{
+    position: relative;
+    left: 80%;
+}
+
+.dialog-box form > div{
+    margin: 10px 0;
+}
+
+.dialog-box::backdrop{
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(1px);
+}

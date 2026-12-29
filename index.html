@@ -28,6 +28,42 @@
             </tr>
         </tbody>
     </table>
+    <button id="openDialogBox">Add new book</button>
+
+    <dialog id="dialogBox" class="dialog-box">
+        <button id="closeDialogBox" class="close-dialog-box" aria-label="close modal">Close</button>
+        <form>
+            <div>
+                <label for="author">Author</label>
+                <input type="text" id="author" autofocus required> 
+            </div>
+
+            <div>
+                <label for="title">Title</label>
+                <input type="text" id="title" required> 
+            </div>
+
+            <div>
+                <label for="pages">Pages</label>
+                <input type="text" id="pages" required> 
+            </div>
+
+            <div>
+                <label for="status">Status</label>
+                <div>
+                    Read
+                    <input type="radio" id="statusRead" value="read" required> 
+                </div>
+
+                <div>
+                    Unread
+                    <input type="radio" id="statusUnread" value="unread" required checked>
+                </div>
+            </div>
+            
+            <button type="submit">Save</button>
+        </form>
+    </dialog>
     
     <script src="app.js"></script>
 </body>

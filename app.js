@@ -2,7 +2,7 @@ const myLibrary = [];
 const openDialogBox = document.querySelector("#openDialogBox");
 const dialogBox = document.querySelector("#dialogBox");
 const closeDialogBox = document.querySelector("#closeDialogBox");
-const saveBook = document.querySelector("#save");
+const form = document.querySelector("form");
 
 openDialogBox.addEventListener('click', () => {
     dialogBox.showModal();
@@ -12,7 +12,9 @@ closeDialogBox.addEventListener('click', () => {
     dialogBox.close();
 });
 
-saveBook.addEventListener('click', (event) => {
+form.addEventListener('submit', (event) => {
+
+    event.preventDefault();
 
     const author = document.querySelector("#author").value;
     const title = document.querySelector("#title").value;
@@ -22,7 +24,7 @@ saveBook.addEventListener('click', (event) => {
     addBookToLibrary(author, title, pages, status);
     displayBooks();
 
-    event.preventDefault();
+    form.reset();
     dialogBox.close();
 });
 

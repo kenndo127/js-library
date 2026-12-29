@@ -19,48 +19,12 @@ saveBook.addEventListener('click', (event) => {
     const pages = document.querySelector("#pages").value;
     const status = document.querySelector("input[name='status']:checked").value;
 
-    console.log(event.target.textContent);
     addBookToLibrary(author, title, pages, status);
     displayBooks();
 
     event.preventDefault();
     dialogBox.close();
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-generateDummyBooks();
-console.log(myLibrary);
-displayBooks();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 function displayBooks(){
     const tbody = document.querySelector("tbody");
@@ -77,17 +41,42 @@ function displayBooks(){
             const cell = document.createElement("td");
 
             if(column === "hasBeenRead"){
-                if(book.hasBeenRead === false){
-                    cell.textContent = "Unread";
-                } else {
-                    cell.textContent = "Read";
-                }
+
+                cell.classList.add("status-cell");
+
+                const toggleBtn = document.createElement("button");
+                toggleBtn.classList.add("toggle-btn");
+                toggleBtn.textContent = book.hasBeenRead ? "Read" : "Unread";
+
+                toggleBtn.addEventListener("click", () => {
+                    book.toggleRead();
+                    displayBooks();
+                });
+
+                cell.appendChild(toggleBtn)
+
             } else {
                 cell.textContent = book[column];
             }
 
             row.appendChild(cell);
         });
+
+        const deleteCell = document.createElement("td");
+        const deleteBtn = document.createElement("button");
+        deleteBtn.classList.add("delete-btn");
+        deleteBtn.textContent = "Remove";
+
+        deleteBtn.addEventListener("click", () => {
+            const index = myLibrary.findIndex((item) => item.id === book.id);
+            if (index !== -1) {
+                myLibrary.splice(index, 1);
+                displayBooks();
+            }
+        });
+
+        deleteCell.appendChild(deleteBtn);
+        row.appendChild(deleteCell);
 
         tbody.appendChild(row);
     });
@@ -103,6 +92,11 @@ function Book(author, title, pages, hasBeenRead = false) {
   this.hasBeenRead = hasBeenRead;
 }
 
+Book.prototype.toggleRead = function() {
+  this.hasBeenRead = !this.hasBeenRead;
+};
+
+
 function addBookToLibrary(author, title, pages, hasBeenRead) {
   // take params, create a book then store it in the array
     let status = false;
@@ -112,16 +106,3 @@ function addBookToLibrary(author, title, pages, hasBeenRead) {
   const newBook = new Book(author, title, pages, status);
   myLibrary.push(newBook);
 }
-
-// function generateDummyBooks(){
-//     addBookToLibrary("author 1", "book 1", 10);
-//     addBookToLibrary("author 2", "book 2", 20);
-//     addBookToLibrary("author 3", "book 3", 30);
-//     addBookToLibrary("author 4", "book 4", 40);
-//     addBookToLibrary("author 5", "book 5", 50);
-//     addBookToLibrary("author 6", "book 6", 60);
-//     addBookToLibrary("author 7", "book 7", 70);
-//     addBookToLibrary("author 8", "book 8", 80);
-//     addBookToLibrary("author 9", "book 9", 90);
-//     addBookToLibrary("author 10", "book 10", 100);
-// }
